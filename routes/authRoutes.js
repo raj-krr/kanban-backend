@@ -4,7 +4,7 @@ const jwt = require("jsonwebtoken");
 const User = require("../models/User");
 const router = express.Router();
 
-const JWT_SECRET = "supersecret"; // move to .env in production
+const JWT_SECRET = "supersecret"; 
 
 // Register
 router.post("/register", async (req, res) => {

@@ -5,7 +5,7 @@ const router = express.Router();
 
 const JWT_SECRET = "supersecret";
 
-// Middleware to check auth
+
 function auth(req, res, next) {
   const token = req.headers["authorization"]?.split(" ")[1];
   if (!token) return res.status(403).json({ error: "No token" });
@@ -25,7 +25,7 @@ router.post("/", auth, async (req, res) => {
   res.json(task);
 });
 
-// Get all tasks for user
+// Get all tasks 
 router.get("/", auth, async (req, res) => {
   const tasks = await Task.find({ userId: req.userId });
   res.json(tasks);
