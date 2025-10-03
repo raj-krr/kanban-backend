@@ -3,8 +3,6 @@ const jwt = require("jsonwebtoken");
 const Task = require("../models/Task");
 const router = express.Router();
 
-const JWT_SECRET = "supersecret";
-
 
 function auth(req, res, next) {
   const token = req.headers["authorization"]?.split(" ")[1];

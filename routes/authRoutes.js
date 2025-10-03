@@ -4,7 +4,7 @@ const jwt = require("jsonwebtoken");
 const User = require("../models/User");
 const router = express.Router();
 
-const JWT_SECRET = "supersecret"; 
+ 
 
 // Register
 router.post("/register", async (req, res) => {
@@ -14,8 +14,15 @@ router.post("/register", async (req, res) => {
     const user = await User.create({ username, email, password: hashed });
     res.json({ message: "User created", user });
   } catch (err) {
-    res.status(400).json({ error: err.message });
+  if (err.code === 11000) {
+    const field = Object.keys(err.keyValue)[0];
+    return res.status(400).json({ error: `${field} already exists` });
   }
+  if (err.name === "ValidationError") {
+    const messages = Object.values(err.errors).map(e => e.message);
+    return res.status(400).json({ error: messages });
+  }
+}
 });
 
 // Login
